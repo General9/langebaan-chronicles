@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Langebaan Chronicles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #f4ede0;
+      --cream-dark:  #e8dcc8;
+      --parchment:   #d9c9a8;
+      --ink:         #2b1d0e;
+      --ink-light:   #4a3728;
+      --maroon:      #7a1c2e;
+      --gold:        #b8860b;
+      --gold-light:  #d4a843;
+      --rule:        #b8a080;
+    }
+
+    /* ─── PAGE ─── */
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* subtle aged-paper texture via CSS */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 30px,
+          rgba(184,160,128,0.10) 30px,
+          rgba(184,160,128,0.10) 31px
+        );
+      z-index: 0;
+    }
+
+    /* ─── COVER / HERO ─── */
+    .cover {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px 40px;
+      border-bottom: 3px double var(--maroon);
+      background: linear-gradient(180deg, #ede0cc 0%, var(--cream) 100%);
+    }
+
+    .cover-emblem {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      filter: sepia(0.4);
+    }
+
+    .cover-rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      margin: 12px auto;
+      max-width: 600px;
+    }
+    .cover-rule span {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--maroon), transparent);
+    }
+    .cover-rule svg { flex-shrink: 0; }
+
+    .cover h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--maroon);
+      text-shadow: 1px 2px 4px rgba(43,29,14,0.18);
+      line-height: 1.15;
+    }
+
+    .cover-subtitle {
+      font-family: 'IM Fell English', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--ink-light);
+      margin-top: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-years {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 28px;
+      border: 2px solid var(--maroon);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--maroon);
+      text-transform: uppercase;
+    }
+
+    /* ─── INTRODUCTION BAND ─── */
+    .intro {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px 20px 24px;
+      background: var(--maroon);
+      color: #f9efe0;
+    }
+    .intro p {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      font-style: italic;
+      max-width: 680px;
+      margin: 0 auto;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── SECTION HEADING ─── */
+    .section-heading {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 44px 20px 8px;
+    }
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .section-heading .rule-thin {
+      width: 180px;
+      height: 1px;
+      background: var(--rule);
+      margin: 10px auto 0;
+    }
+
+    /* ─── PHOTO GRID ─── */
+    .grid-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 44px 36px;
+    }
+
+    /* ─── YEARBOOK CARD ─── */
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-frame {
+      width: 100%;
+      position: relative;
+      background: var(--cream-dark);
+      border: 6px solid var(--parchment);
+      box-shadow:
+        0 0 0 2px var(--maroon),
+        4px 6px 20px rgba(43,29,14,0.25),
+        inset 0 0 0 1px rgba(255,255,255,0.4);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-frame:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      box-shadow:
+        0 0 0 2px var(--maroon),
+        6px 12px 28px rgba(43,29,14,0.35),
+        inset 0 0 0 1px rgba(255,255,255,0.4);
+    }
+
+    .card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.12) contrast(1.04) brightness(0.98);
+      transition: filter 0.3s ease;
+    }
+    .card-frame:hover img {
+      filter: sepia(0) contrast(1.06) brightness(1.0);
+    }
+
+    /* corner ornaments */
+    .card-frame::before,
+    .card-frame::after {
+      content: '✦';
+      position: absolute;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      opacity: 0.8;
+      z-index: 2;
+    }
+    .card-frame::before { top: 4px; left: 6px; }
+    .card-frame::after  { bottom: 4px; right: 6px; }
+
+    /* ─── CARD CAPTION ─── */
+    .card-caption {
+      margin-top: 14px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .card-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--maroon);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .card-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--rule);
+      margin: 6px auto;
+    }
+
+    .card-label {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── COVID BADGE ─── */
+    .covid-gap {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 18px 20px;
+    }
+    .covid-badge {
+      display: inline-block;
+      border: 1px dashed var(--rule);
+      padding: 8px 24px;
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* ─── MILESTONE BAND ─── */
+    .milestone {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #2b1d0e 0%, #4a1020 100%);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 48px 20px;
+      border-top: 3px double var(--gold);
+      border-bottom: 3px double var(--gold);
+    }
+    .milestone-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .milestone h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+    .milestone p {
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #e8c88a;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+    .milestone-rule {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 18px auto 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--parchment);
+      background: #ede0cc;
+    }
+    footer p {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      letter-spacing: 0.04em;
+    }
+    footer .footer-ornament {
+      font-size: 1.4rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 10, 5, 0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+    }
+    .lightbox-overlay.active {
+      display: flex;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      text-align: center;
+      cursor: default;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border: 4px solid var(--parchment);
+      box-shadow: 0 0 0 2px var(--maroon), 0 20px 60px rgba(0,0,0,0.7);
+    }
+    .lightbox-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-top: 14px;
+      letter-spacing: 0.1em;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      background: var(--maroon);
+      color: #f9efe0;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 36px;
+      font-family: serif;
+    }
+    .lightbox-nav {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .lightbox-nav button {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 18px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lightbox-nav button:hover {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #f9efe0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .grid-wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 16px;
+        padding: 24px 14px 48px;
+      }
+      .card-year { font-size: 1.3rem; }
+    }
+    @media (max-width: 380px) {
+      .grid-wrapper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ COVER ═══ -->
+  <header class="cover">
+    <div class="cover-emblem">⚓</div>
+    <div class="cover-rule">
+      <span></span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="4" fill="#7a1c2e"/>
+        <line x1="10" y1="0" x2="10" y2="6"  stroke="#7a1c2e" stroke-width="1.5"/>
+        <line x1="10" y1="14" x2="10" y2="20" stroke="#7a1c2e" stroke-width="1.5"/>
+        <line x1="0"  y1="10" x2="6"  y2="10" stroke="#7a1c2e" stroke-width="1.5"/>
+        <line x1="14" y1="10" x2="20" y2="10" stroke="#7a1c2e" stroke-width="1.5"/>
+      </svg>
+      <span></span>
+    </div>
+    <h1>The Langebaan Chronicles</h1>
+    <p class="cover-subtitle">Ten Years on the West Coast &mdash; An Annual Brotherhood</p>
+    <div class="cover-years">2015 &mdash; 2026</div>
+  </header>
+
+  <!-- ═══ INTRO ═══ -->
+  <div class="intro">
+    <p>Every year, come what may, the boys make their way to Langebaan. Ten chapters. Ten group shots. One unbreakable tradition.</p>
+  </div>
+
+  <!-- ═══ SECTION HEADING ═══ -->
+  <div class="section-heading">
+    <h2>The Annual Roll Call</h2>
+    <div class="rule-thin"></div>
+  </div>
+
+  <!-- ═══ PHOTO GRID ═══ -->
+  <main class="grid-wrapper" id="photoGrid">
+
+    <div class="card" data-index="0">
+      <div class="card-frame" onclick="openLightbox(0)">
+        <img src="Langebaan%202015.jpg" alt="Langebaan trip 2015" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2015</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year One &mdash; The Beginning</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="1">
+      <div class="card-frame" onclick="openLightbox(1)">
+        <img src="Langebaan%202016.jpg" alt="Langebaan trip 2016" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2016</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Two &mdash; Back Again</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="2">
+      <div class="card-frame" onclick="openLightbox(2)">
+        <img src="Langebaan%202017.jpg" alt="Langebaan trip 2017" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2017</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Three &mdash; A Growing Tradition</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="3">
+      <div class="card-frame" onclick="openLightbox(3)">
+        <img src="Langebaan%202018.jpg" alt="Langebaan trip 2018" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2018</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Four &mdash; Stronger Together</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="4">
+      <div class="card-frame" onclick="openLightbox(4)">
+        <img src="Langebaan%202019.jpg" alt="Langebaan trip 2019" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2019</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Five &mdash; The Halfway Mark</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="5">
+      <div class="card-frame" onclick="openLightbox(5)">
+        <img src="Langebaan%202020.jpg" alt="Langebaan trip 2020" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2020</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Six &mdash; Defying the Odds</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="6">
+      <div class="card-frame" onclick="openLightbox(6)">
+        <img src="Langebaan%202022.jpg" alt="Langebaan trip 2022" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2022</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Seven &mdash; We're Back</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="7">
+      <div class="card-frame" onclick="openLightbox(7)">
+        <img src="Langebaan%202023.png" alt="Langebaan trip 2023" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2023</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Eight &mdash; Unbroken</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="8">
+      <div class="card-frame" onclick="openLightbox(8)">
+        <img src="Langebaan%202024.jpg" alt="Langebaan trip 2024" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2024</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Nine &mdash; Almost a Decade</div>
+      </div>
+    </div>
+
+    <div class="card" data-index="9">
+      <div class="card-frame" onclick="openLightbox(9)">
+        <img src="Langebaan%202026.jpg" alt="Langebaan trip 2026" loading="lazy" />
+      </div>
+      <div class="card-caption">
+        <div class="card-year">2026</div>
+        <div class="card-rule"></div>
+        <div class="card-label">Year Ten &mdash; A Decade of Brotherhood</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ COVID NOTE ═══ -->
+  <div class="covid-gap">
+    <div class="covid-badge">✦ &nbsp; 2021 — The Year the World Stayed Home &nbsp; ✦</div>
+  </div>
+
+  <!-- ═══ MILESTONE ═══ -->
+  <div class="milestone">
+    <div class="milestone-inner">
+      <h2>Ten Years.<br/>One Unbreakable Tradition.</h2>
+      <p>Through sunshine and storms, through a pandemic and back again &mdash; the boys of Langebaan have never missed a year. Here's to every chapter yet to come.</p>
+      <div class="milestone-rule"></div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-ornament">⚓</div>
+    <p>The Langebaan Chronicles &nbsp;&bull;&nbsp; Annual Boys Trip &nbsp;&bull;&nbsp; 2015&ndash;2026</p>
+  </footer>
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div class="lightbox-overlay" id="lightbox" onclick="closeLightboxIfBg(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-year" id="lightboxYear"></div>
+      <div class="lightbox-nav">
+        <button onclick="shiftLightbox(-1)">&#8592; Previous</button>
+        <button onclick="shiftLightbox(1)">Next &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const photos = [
+      { src: "Langebaan%202015.jpg", year: "2015" },
+      { src: "Langebaan%202016.jpg", year: "2016" },
+      { src: "Langebaan%202017.jpg", year: "2017" },
+      { src: "Langebaan%202018.jpg", year: "2018" },
+      { src: "Langebaan%202019.jpg", year: "2019" },
+      { src: "Langebaan%202020.jpg", year: "2020" },
+      { src: "Langebaan%202022.jpg", year: "2022" },
+      { src: "Langebaan%202023.png", year: "2023" },
+      { src: "Langebaan%202024.jpg", year: "2024" },
+      { src: "Langebaan%202026.jpg", year: "2026" },
+    ];
+
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxIfBg(e) {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    }
+
+    function shiftLightbox(dir) {
+      currentIndex = (currentIndex + dir + photos.length) % photos.length;
+      renderLightbox();
+    }
+
+    function renderLightbox() {
+      const p = photos[currentIndex];
+      document.getElementById('lightboxImg').src = p.src;
+      document.getElementById('lightboxImg').alt = 'Langebaan ' + p.year;
+      document.getElementById('lightboxYear').textContent = p.year;
+    }
+
+    document.addEventListener('keydown', e => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape')       closeLightbox();
+      if (e.key === 'ArrowRight')   shiftLightbox(1);
+      if (e.key === 'ArrowLeft')    shiftLightbox(-1);
+    });
+  </script>
+</body>
+</html>
